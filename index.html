@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Marbell — Construcción, electricidad, plomería y servicios integrales. Profesionales con experiencia en Buenos Aires."/>
+  <title>Marbell — Construcciones & Servicios Integrales</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Barlow', sans-serif; background: #fff; color: #1a1c20; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    ::selection { background: rgba(37,99,235,0.15); }
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: #f5f6f8; }
+    ::-webkit-scrollbar-thumb { background: #2563eb; }
+
+    :root {
+      --white:   #ffffff;
+      --off:     #f7f8fa;
+      --off-2:   #f0f2f5;
+      --border:  #e4e7ec;
+      --border-md: #cbd0da;
+      --ink:     #1a1c20;
+      --ink-soft:#2e3138;
+      --ink-dim: rgba(26,28,32,0.55);
+      --ink-faint:rgba(26,28,32,0.3);
+      --blue:    #2563eb;
+      --blue-lt: #3b82f6;
+      --blue-dk: #1d4ed8;
+      --blue-pale:#eff4ff;
+      --ease:    cubic-bezier(0.16,1,0.3,1);
+      --t: 0.28s;
+    }
+
+    /* ── BUTTONS ── */
+    .btn { display: inline-flex; align-items: center; gap: 10px; font-family: 'Barlow', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; border: none; cursor: pointer; transition: all 0.2s var(--ease); }
+    .btn:active { transform: scale(0.97); }
+    .btn-blue { background: var(--blue); color: #fff; padding: 14px 32px; }
+    .btn-blue:hover { background: var(--blue-lt); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(37,99,235,0.3); }
+    .btn-outline-dark { background: transparent; color: var(--ink); border: 1.5px solid var(--border-md); padding: 13px 28px; }
+    .btn-outline-dark:hover { border-color: var(--blue); color: var(--blue); }
+    .btn-outline-white { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.4); padding: 13px 28px; }
+    .btn-outline-white:hover { border-color: #fff; }
+
+    /* ── NAV ── */
+    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 300; display: flex; align-items: center; justify-content: space-between; padding: 22px 56px; background: rgba(255,255,255,0); border-bottom: 1px solid transparent; transition: background 0.4s, padding 0.4s, border-color 0.4s, box-shadow 0.4s; }
+    .nav.scrolled { background: rgba(255,255,255,0.97); backdrop-filter: blur(20px); padding: 14px 56px; border-bottom-color: var(--border); box-shadow: 0 1px 12px rgba(0,0,0,0.06); }
+    .nav-logo { font-family: 'Barlow Condensed', sans-serif; font-size: 26px; font-weight: 800; letter-spacing: 0.06em; color: #fff; display: flex; align-items: center; gap: 10px; transition: color 0.3s; }
+    .nav.scrolled .nav-logo { color: var(--ink); }
+    .nav-logo-icon { width: 32px; height: 32px; background: var(--blue); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .nav-logo-icon svg { width: 17px; height: 17px; stroke: #fff; fill: none; stroke-width: 2.2; stroke-linecap: round; }
+    .nav-links { display: flex; align-items: center; gap: 34px; }
+    .nav-links a { font-size: 11.5px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.7); transition: color 0.2s; }
+    .nav.scrolled .nav-links a { color: var(--ink-dim); }
+    .nav-links a:hover { color: #fff; }
+    .nav.scrolled .nav-links a:hover { color: var(--ink); }
+    .nav-cta { background: var(--blue); color: #fff; font-family: 'Barlow', sans-serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; border: none; padding: 10px 22px; cursor: pointer; transition: background 0.2s; }
+    .nav-cta:hover { background: var(--blue-lt); }
+    .nav-toggle { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; }
+    .nav-toggle span { display: block; width: 22px; height: 2px; background: #fff; transition: background 0.3s; }
+    .nav.scrolled .nav-toggle span { background: var(--ink); }
+    @media (max-width: 960px) { .nav { padding: 20px 28px; } .nav.scrolled { padding: 13px 28px; } .nav-links { display: none; } .nav-toggle { display: flex; } }
+
+    /* ── HERO ── */
+    .hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1800&q=85') center/cover no-repeat; animation: heroZoom 18s ease-out both; }
+    @keyframes heroZoom { from { transform: scale(1.08); } to { transform: scale(1.00); } }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,11,14,0.95) 0%, rgba(10,11,14,0.65) 40%, rgba(10,11,14,0.2) 100%); }
+    .hero-content { position: relative; z-index: 2; padding: 0 56px 96px; animation: heroUp 1s 0.1s ease-out both; }
+    @keyframes heroUp { from { opacity:0; transform:translateY(32px); } to { opacity:1; transform:translateY(0); } }
+    .hero-tag { display: inline-flex; align-items: center; gap: 8px; background: rgba(37,99,235,0.2); border: 1px solid rgba(59,130,246,0.4); color: #93c5fd; font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; padding: 6px 14px; margin-bottom: 22px; }
+    .hero-tag-dot { width: 5px; height: 5px; background: #93c5fd; border-radius: 50%; animation: pulse 1.8s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(1.3)} }
+    .hero h1 { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(52px, 8vw, 112px); font-weight: 800; line-height: 0.92; letter-spacing: -0.01em; color: #fff; text-transform: uppercase; margin-bottom: 24px; }
+    .hero h1 span { color: var(--blue-lt); display: block; }
+    .hero-sub { font-size: 16px; font-weight: 300; color: rgba(255,255,255,0.6); line-height: 1.75; max-width: 500px; margin-bottom: 40px; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 60px; }
+    .hero-stats { display: flex; gap: 52px; flex-wrap: wrap; padding-top: 36px; border-top: 1px solid rgba(255,255,255,0.12); }
+    .hero-stat-num { font-family: 'Barlow Condensed', sans-serif; font-size: 44px; font-weight: 700; color: #fff; line-height: 1; }
+    .hero-stat-num span { color: var(--blue-lt); }
+    .hero-stat-label { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-top: 4px; }
+    @media (max-width: 768px) { .hero-content { padding: 0 28px 72px; } .hero-stats { gap: 28px; } }
+
+    /* ── TICKER ── */
+    .ticker { background: var(--blue); overflow: hidden; padding: 13px 0; }
+    .ticker-track { display: flex; width: max-content; animation: ticker 28s linear infinite; }
+    .ticker-item { font-family: 'Barlow Condensed', sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.85); padding: 0 30px; white-space: nowrap; display: flex; align-items: center; gap: 10px; }
+    .ticker-sep { color: rgba(255,255,255,0.3); font-size: 10px; }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ── SECTION LABEL ── */
+    .slabel { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: var(--blue); display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .slabel::before { content: ''; width: 24px; height: 2px; background: var(--blue); flex-shrink: 0; }
+
+    /* ── SERVICES ── */
+    .services { padding: 100px 56px; background: var(--white); }
+    .services-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 56px; flex-wrap: wrap; gap: 20px; }
+    .services-header h2 { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(36px, 5vw, 60px); font-weight: 800; text-transform: uppercase; color: var(--ink); line-height: 1.0; letter-spacing: -0.01em; }
+    .services-header p { font-size: 14px; font-weight: 300; color: var(--ink-dim); max-width: 360px; line-height: 1.8; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+    .service-card { background: var(--off); padding: 36px 32px; border: 1px solid var(--border); position: relative; overflow: hidden; transition: background 0.25s, border-color 0.25s, transform 0.3s var(--ease), box-shadow 0.3s; }
+    .service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--blue); transform: scaleX(0); transform-origin: left; transition: transform 0.3s var(--ease); }
+    .service-card:hover { background: var(--white); border-color: var(--border-md); transform: translateY(-5px); box-shadow: 0 16px 48px rgba(0,0,0,0.08); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon { width: 48px; height: 48px; background: var(--blue-pale); border: 1px solid rgba(37,99,235,0.15); display: flex; align-items: center; justify-content: center; margin-bottom: 22px; }
+    .service-icon svg { width: 22px; height: 22px; stroke: var(--blue); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .service-title { font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700; text-transform: uppercase; color: var(--ink); margin-bottom: 10px; }
+    .service-desc { font-size: 13px; font-weight: 300; color: var(--ink-dim); line-height: 1.75; margin-bottom: 20px; }
+    .service-link { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); display: flex; align-items: center; gap: 8px; transition: gap 0.2s; }
+    .service-card:hover .service-link { gap: 14px; }
+    @media (max-width: 960px) { .services { padding: 70px 28px; } .services-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 580px) { .services-grid { grid-template-columns: 1fr; } }
+
+    /* ── WHY US ── */
+    .whyus { display: grid; grid-template-columns: 1fr 1fr; }
+    .whyus-img { overflow: hidden; min-height: 580px; position: relative; }
+    .whyus-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
+    .whyus-img:hover img { transform: scale(1.03); }
+    .whyus-body { padding: 80px 64px; background: var(--ink); display: flex; flex-direction: column; justify-content: center; }
+    .whyus-body .slabel { color: var(--blue-lt); }
+    .whyus-body .slabel::before { background: var(--blue-lt); }
+    .whyus-body h2 { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(32px,4vw,52px); font-weight: 800; text-transform: uppercase; color: #fff; line-height: 1.0; margin-bottom: 18px; }
+    .whyus-body > p { font-size: 14px; font-weight: 300; color: rgba(255,255,255,0.5); line-height: 1.8; margin-bottom: 44px; max-width: 440px; }
+    .whyus-items { display: flex; flex-direction: column; }
+    .whyus-item { display: flex; gap: 20px; padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.08); transition: padding-left 0.2s; }
+    .whyus-item:last-child { border-bottom: none; }
+    .whyus-item:hover { padding-left: 8px; }
+    .whyus-num { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; color: var(--blue-lt); letter-spacing: 0.1em; flex-shrink: 0; margin-top: 3px; }
+    .whyus-item h4 { font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+    .whyus-item p { font-size: 13px; font-weight: 300; color: rgba(255,255,255,0.45); line-height: 1.6; }
+    @media (max-width: 900px) { .whyus { grid-template-columns: 1fr; } .whyus-img { min-height: 320px; } .whyus-body { padding: 52px 32px; } }
+
+    /* ── NUMBERS ── */
+    .numbers { background: var(--off); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 72px 56px; }
+    .numbers-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+    .number-item { padding: 32px 24px; text-align: center; border-right: 1px solid var(--border); }
+    .number-item:last-child { border-right: none; }
+    .number-val { font-family: 'Barlow Condensed', sans-serif; font-size: 58px; font-weight: 800; color: var(--ink); line-height: 1; margin-bottom: 6px; }
+    .number-val span { color: var(--blue); }
+    .number-label { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); }
+    @media (max-width: 768px) { .numbers { padding: 52px 28px; } .numbers-grid { grid-template-columns: repeat(2, 1fr); } .number-item { border-right: none; border-bottom: 1px solid var(--border); } .number-item:nth-child(odd) { border-right: 1px solid var(--border); } .number-item:nth-last-child(-n+2) { border-bottom: none; } }
+
+    /* ── WORKS ── */
+    .works { padding: 100px 56px; background: var(--white); }
+    .works-header { margin-bottom: 52px; }
+    .works-header h2 { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(36px,5vw,56px); font-weight: 800; text-transform: uppercase; color: var(--ink); line-height: 1; margin-top: 10px; }
+    .works-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+    .work-card { position: relative; overflow: hidden; height: 320px; cursor: pointer; }
+    .work-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease); }
+    .work-card:hover img { transform: scale(1.06); }
+    .work-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,11,14,0.85) 0%, transparent 55%); display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; }
+    .work-cat { font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue-lt); margin-bottom: 6px; }
+    .work-title { font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 700; color: #fff; text-transform: uppercase; }
+    @media (max-width: 900px) { .works { padding: 70px 28px; } .works-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 580px) { .works-grid { grid-template-columns: 1fr; } }
+
+    /* ── PROCESS ── */
+    .process { padding: 100px 56px; background: var(--off); border-top: 1px solid var(--border); }
+    .process h2 { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(36px,5vw,56px); font-weight: 800; text-transform: uppercase; color: var(--ink); line-height: 1; margin-top: 10px; margin-bottom: 52px; }
+    .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+    .process-step { padding: 36px 28px; background: var(--white); border: 1px solid var(--border); transition: border-color 0.25s, box-shadow 0.25s; }
+    .process-step:hover { border-color: var(--blue); box-shadow: 0 8px 32px rgba(37,99,235,0.08); }
+    .process-step-num { font-family: 'Barlow Condensed', sans-serif; font-size: 56px; font-weight: 800; color: rgba(37,99,235,0.12); line-height: 1; margin-bottom: 16px; display: block; }
+    .process-step h4 { font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 700; text-transform: uppercase; color: var(--ink); margin-bottom: 10px; }
+    .process-step p { font-size: 13px; font-weight: 300; color: var(--ink-dim); line-height: 1.7; }
+    @media (max-width: 900px) { .process { padding: 70px 28px; } .process-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 500px) { .process-grid { grid-template-columns: 1fr; } }
+
+    /* ── CTA ── */
+    .cta-section { position: relative; overflow: hidden; padding: 120px 56px; text-align: center; background: var(--ink); }
+    .cta-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1400&q=80') center/cover no-repeat; opacity: 0.07; }
+    .cta-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(37,99,235,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(37,99,235,0.05) 1px, transparent 1px); background-size: 60px 60px; pointer-events: none; }
+    .cta-content { position: relative; z-index: 2; }
+    .cta-content .slabel { justify-content: center; margin-bottom: 18px; color: var(--blue-lt); }
+    .cta-content .slabel::before { display: none; }
+    .cta-content h2 { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(40px,6.5vw,84px); font-weight: 800; text-transform: uppercase; color: #fff; line-height: 0.93; margin-bottom: 20px; }
+    .cta-content h2 span { color: var(--blue-lt); }
+    .cta-content p { font-size: 15px; font-weight: 300; color: rgba(255,255,255,0.5); margin-bottom: 44px; max-width: 480px; margin-left: auto; margin-right: auto; line-height: 1.8; }
+    .cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .wa-btn { display: inline-flex; align-items: center; gap: 10px; background: #25d366; color: #fff; font-family: 'Barlow', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; border: none; padding: 15px 36px; cursor: pointer; transition: background 0.2s, transform 0.2s; }
+    .wa-btn:hover { background: #1ebe5a; transform: translateY(-2px); }
+    .wa-btn svg { width: 18px; height: 18px; }
+    @media (max-width: 600px) { .cta-section { padding: 80px 28px; } }
+
+    /* ── FOOTER ── */
+    .footer { background: #f7f8fa; border-top: 1px solid var(--border); padding: 64px 56px 32px; }
+    .footer-top { display: grid; grid-template-columns: 220px 1fr 1fr 1fr; gap: 52px; padding-bottom: 48px; border-bottom: 1px solid var(--border); margin-bottom: 28px; }
+    @media (max-width: 900px) { .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; } .footer-brand { grid-column: 1/-1; } .footer { padding: 52px 28px 28px; } }
+    @media (max-width: 500px) { .footer-top { grid-template-columns: 1fr; } }
+    .footer-logo-wrap { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .footer-logo-icon { width: 28px; height: 28px; background: var(--blue); display: flex; align-items: center; justify-content: center; }
+    .footer-logo-icon svg { width: 15px; height: 15px; stroke: #fff; fill: none; stroke-width: 2.2; stroke-linecap: round; }
+    .footer-logo-text { font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 800; letter-spacing: 0.06em; color: var(--ink); }
+    .footer-brand p { font-size: 13px; font-weight: 300; color: var(--ink-dim); line-height: 1.7; max-width: 200px; }
+    .footer-col h4 { font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--blue); margin-bottom: 18px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a { font-size: 13px; font-weight: 300; color: var(--ink-dim); transition: color 0.2s; }
+    .footer-col ul li a:hover { color: var(--blue); }
+    .footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 11px; color: var(--ink-faint); letter-spacing: 0.04em; }
+
+    /* ── FADE IN ── */
+    .fi { opacity: 0; transform: translateY(22px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
+    .fi.vis { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <div class="nav-logo">
+      <div class="nav-logo-icon"><svg viewBox="0 0 24 24"><path d="M3 21h18M3 7l9-4 9 4M4 7v14M20 7v14M9 21v-6h6v6"/></svg></div>
+      MARBELL
+    </div>
+    <div class="nav-links">
+      <a href="#servicios">Servicios</a>
+      <a href="#trabajos">Trabajos</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <button class="nav-cta" onclick="window.open('https://wa.me/5491133086364','_blank')">Pedir presupuesto</button>
+    <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-tag"><span class="hero-tag-dot"></span>Buenos Aires · Empresa matriculada</div>
+      <h1>Construimos<br/><span>con precisión</span></h1>
+      <p class="hero-sub">Servicios integrales de construcción, electricidad, plomería y más. Profesionales certificados, presupuesto sin cargo y garantía en todos nuestros trabajos.</p>
+      <div class="hero-btns">
+        <button class="btn btn-blue" onclick="window.open('https://wa.me/5491133086364?text=Hola%2C+quiero+pedir+un+presupuesto','_blank')">Pedir presupuesto gratis</button>
+        <button class="btn btn-outline-white" onclick="document.getElementById('servicios').scrollIntoView({behavior:'smooth'})">Ver servicios</button>
+      </div>
+      <div class="hero-stats">
+        <div><div class="hero-stat-num">15<span>+</span></div><div class="hero-stat-label">Años de experiencia</div></div>
+        <div><div class="hero-stat-num">800<span>+</span></div><div class="hero-stat-label">Obras completadas</div></div>
+        <div><div class="hero-stat-num">6</div><div class="hero-stat-label">Especialidades</div></div>
+        <div><div class="hero-stat-num">100<span>%</span></div><div class="hero-stat-label">Garantía en obra</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker">
+    <div class="ticker-track">
+      <span class="ticker-item">Construcción <span class="ticker-sep">◆</span></span>
+      <span class="ticker-item">Pintura <span class="ticker-sep">◆</span></span>
+      <span class="ticker-item">Electricidad <span class="ticker-sep">◆</span></span>
+      <span class="ticker-item">Plomería <span class="ticker-sep">◆</span></span>
+      <span class="ticker-item">PVC / Durlock <span class="ticker-sep">◆</span></span>
+      <span class="ticker-item">Casas Prefabricadas <span class="ticker-sep">◆</span></span>
+      <span class="ticker-item">Presupuesto sin cargo <span class="ticker-sep">◆</span></span>
+      <span class="ticker-item">Construcción <span class="ticker-sep">◆</span></span>
+      <span class="ticker-item">Pintura <span class="ticker-sep">◆</span></span>
+      <span class="ticker-item">Electricidad <span class="ticker-sep">◆</span></span>
+      <span class="ticker-item">Plomería <span class="ticker-sep">◆</span></span>
+      <span class="ticker-item">PVC / Durlock <span class="ticker-sep">◆</span></span>
+      <span class="ticker-item">Casas Prefabricadas <span class="ticker-sep">◆</span></span>
+      <span class="ticker-item">Presupuesto sin cargo <span class="ticker-sep">◆</span></span>
+    </div>
+  </div>
+
+  <section class="services" id="servicios">
+    <div class="services-header fi">
+      <div><div class="slabel">Lo que hacemos</div><h2>Servicios<br/>integrales</h2></div>
+      <p>Desde la construcción completa hasta el detalle final. Materiales de primera calidad y personal certificado.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fi" style="transition-delay:0s">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M3 21h18M3 7l9-4 9 4M4 7v14M20 7v14M9 21v-6h6v6"/></svg></div>
+        <div class="service-title">Construcción</div>
+        <p class="service-desc">Obras nuevas, ampliaciones y refacciones. Desde la fundación hasta la entrega con todos los detalles resueltos.</p>
+        <div class="service-link">Consultar →</div>
+      </div>
+      <div class="service-card fi" style="transition-delay:0.08s">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 2v4M4.93 4.93l2.83 2.83M2 12h4M4.93 19.07l2.83-2.83M12 22v-4M19.07 19.07l-2.83-2.83M22 12h-4M19.07 4.93l-2.83 2.83"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <div class="service-title">Pintura</div>
+        <p class="service-desc">Interiores, exteriores, texturas y tratamientos especiales. Preparación de superficies y terminaciones impecables.</p>
+        <div class="service-link">Consultar →</div>
+      </div>
+      <div class="service-card fi" style="transition-delay:0.16s">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <div class="service-title">Electricidad</div>
+        <p class="service-desc">Instalaciones eléctricas residenciales e industriales. Tableros, iluminación, automatizaciones y certificaciones.</p>
+        <div class="service-link">Consultar →</div>
+      </div>
+      <div class="service-card fi" style="transition-delay:0.24s">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2v-4M9 21H5a2 2 0 0 1-2-2v-4m0 0h18"/></svg></div>
+        <div class="service-title">Plomería</div>
+        <p class="service-desc">Instalaciones sanitarias, gas, cloacas y agua caliente. Reparaciones urgentes y obras completas con garantía.</p>
+        <div class="service-link">Consultar →</div>
+      </div>
+      <div class="service-card fi" style="transition-delay:0.32s">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></div>
+        <div class="service-title">PVC / Durlock</div>
+        <p class="service-desc">Cielorrasos, divisiones, molduras y aberturas en PVC. Soluciones rápidas, limpias y de bajo mantenimiento.</p>
+        <div class="service-link">Consultar →</div>
+      </div>
+      <div class="service-card fi" style="transition-delay:0.4s">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <div class="service-title">Prefabricadas</div>
+        <p class="service-desc">Casas prefabricadas de calidad premium. Diseño personalizado, montaje rápido y entrega llave en mano.</p>
+        <div class="service-link">Consultar →</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="whyus">
+    <div class="whyus-img fi">
+      <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=900&q=85" alt="Marbell en obra"/>
+    </div>
+    <div class="whyus-body fi">
+      <div class="slabel">Por qué elegirnos</div>
+      <h2>Experiencia que<br/>se ve en cada obra</h2>
+      <p>No somos una empresa improvisada. Cada proyecto lo llevamos con la misma dedicación, sin importar el tamaño.</p>
+      <div class="whyus-items">
+        <div class="whyus-item"><div class="whyus-num">01</div><div><h4>Presupuesto sin cargo y sin sorpresas</h4><p>Cotizamos con detalle y respetamos el precio acordado. Sin costos ocultos.</p></div></div>
+        <div class="whyus-item"><div class="whyus-num">02</div><div><h4>Personal certificado y matriculado</h4><p>Todos nuestros técnicos están habilitados. Trabajamos en regla.</p></div></div>
+        <div class="whyus-item"><div class="whyus-num">03</div><div><h4>Garantía en todos los trabajos</h4><p>Respaldamos cada obra. Si algo falla, volvemos sin costo adicional.</p></div></div>
+        <div class="whyus-item"><div class="whyus-num">04</div><div><h4>Plazos cumplidos</h4><p>Nos comprometemos con fechas reales y las respetamos.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="numbers fi">
+    <div class="numbers-grid">
+      <div class="number-item"><div class="number-val">15<span>+</span></div><div class="number-label">Años en el mercado</div></div>
+      <div class="number-item"><div class="number-val">800<span>+</span></div><div class="number-label">Obras realizadas</div></div>
+      <div class="number-item"><div class="number-val">98<span>%</span></div><div class="number-label">Clientes satisfechos</div></div>
+      <div class="number-item"><div class="number-val">6</div><div class="number-label">Especialidades</div></div>
+    </div>
+  </div>
+
+  <section class="works" id="trabajos">
+    <div class="works-header fi">
+      <div class="slabel">Nuestros trabajos</div>
+      <h2>Obras que hablan<br/>por sí solas</h2>
+    </div>
+    <div class="works-grid">
+      <div class="work-card fi"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=700&q=80" alt="Construcción"/><div class="work-overlay"><div class="work-cat">Construcción</div><div class="work-title">Residencia · Palermo</div></div></div>
+      <div class="work-card fi"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80" alt="Electricidad"/><div class="work-overlay"><div class="work-cat">Electricidad</div><div class="work-title">Local comercial · Villa Crespo</div></div></div>
+      <div class="work-card fi"><img src="https://images.unsplash.com/photo-1574362848149-11496d93a7c7?w=700&q=80" alt="Pintura"/><div class="work-overlay"><div class="work-cat">Pintura & Terminaciones</div><div class="work-title">Departamento · Caballito</div></div></div>
+    </div>
+  </section>
+
+  <section class="process" id="proceso">
+    <div class="fi">
+      <div class="slabel">Cómo trabajamos</div>
+      <h2>Del presupuesto<br/>a la entrega</h2>
+    </div>
+    <div class="process-grid">
+      <div class="process-step fi" style="transition-delay:0s"><span class="process-step-num">01</span><h4>Consulta inicial</h4><p>Nos contás qué necesitás. Coordinamos una visita sin cargo para evaluar el trabajo.</p></div>
+      <div class="process-step fi" style="transition-delay:0.1s"><span class="process-step-num">02</span><h4>Presupuesto detallado</h4><p>En 48hs te enviamos un presupuesto claro con materiales, mano de obra y plazos.</p></div>
+      <div class="process-step fi" style="transition-delay:0.2s"><span class="process-step-num">03</span><h4>Ejecución de obra</h4><p>Arrancamos en la fecha pactada y te mantenemos informado en todo momento.</p></div>
+      <div class="process-step fi" style="transition-delay:0.3s"><span class="process-step-num">04</span><h4>Entrega con garantía</h4><p>Inspeccionamos juntos la obra terminada y te entregamos la garantía por escrito.</p></div>
+    </div>
+  </section>
+
+  <section class="cta-section" id="contacto">
+    <div class="cta-bg"></div>
+    <div class="cta-grid"></div>
+    <div class="cta-content fi">
+      <div class="slabel">Empezá hoy</div>
+      <h2>¿Tenés un<br/><span>proyecto?</span></h2>
+      <p>Pedí tu presupuesto sin cargo. Respondemos en menos de 2 horas y coordinamos una visita gratuita.</p>
+      <div class="cta-btns">
+        <button class="wa-btn" onclick="window.open('https://wa.me/5491133086364?text=Hola+Marbell%2C+quiero+pedir+un+presupuesto','_blank')">
+          <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Pedir presupuesto por WhatsApp
+        </button>
+        <button class="btn btn-outline-white" onclick="document.getElementById('trabajos').scrollIntoView({behavior:'smooth'})">Ver trabajos</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo-wrap">
+          <div class="footer-logo-icon"><svg viewBox="0 0 24 24"><path d="M3 21h18M3 7l9-4 9 4M4 7v14M20 7v14M9 21v-6h6v6"/></svg></div>
+          <div class="footer-logo-text">MARBELL</div>
+        </div>
+        <p>Construcciones & Servicios Integrales. Buenos Aires, Argentina.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Servicios</h4>
+        <ul>
+          <li><a href="#">Construcción</a></li>
+          <li><a href="#">Pintura</a></li>
+          <li><a href="#">Electricidad</a></li>
+          <li><a href="#">Plomería</a></li>
+          <li><a href="#">PVC / Durlock</a></li>
+          <li><a href="#">Prefabricadas</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="#">Quiénes somos</a></li>
+          <li><a href="#">Trabajos realizados</a></li>
+          <li><a href="#">Proceso de trabajo</a></li>
+          <li><a href="#">Garantías</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="https://wa.me/5491133086364" target="_blank">WhatsApp</a></li>
+          <li><a href="#">Buenos Aires, Argentina</a></li>
+          <li><a href="#">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Marbell · Todos los derechos reservados</span>
+      <span>Buenos Aires · Argentina</span>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 60); }, { passive: true });
+    const obs = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); obs.unobserve(e.target); } }); }, { threshold: 0.1 });
+    document.querySelectorAll('.fi').forEach(el => obs.observe(el));
+  </script>
+
+</body>
+</html>
