@@ -60,9 +60,19 @@
     .nav.scrolled .nav-links a:hover { color: var(--ink); }
     .nav-cta { background: var(--blue); color: #fff; font-family: 'Barlow', sans-serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; border: none; padding: 10px 22px; cursor: pointer; transition: background 0.2s; }
     .nav-cta:hover { background: var(--blue-lt); }
-    .nav-toggle { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; }
-    .nav-toggle span { display: block; width: 22px; height: 2px; background: #fff; transition: background 0.3s; }
+    .nav-toggle { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; padding: 4px; z-index: 10; }
+    .nav-toggle span { display: block; width: 22px; height: 2px; background: #fff; transition: background 0.3s, transform 0.3s, opacity 0.3s; }
     .nav.scrolled .nav-toggle span { background: var(--ink); }
+    .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-toggle.open span:nth-child(2) { opacity: 0; }
+    .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #fff; z-index: 200; flex-direction: column; justify-content: center; align-items: center; gap: 0; }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-family: 'Barlow Condensed', sans-serif; font-size: 32px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); padding: 16px 40px; width: 100%; text-align: center; border-bottom: 1px solid var(--border); transition: color 0.2s, background 0.2s; }
+    .mobile-menu a:first-child { border-top: 1px solid var(--border); }
+    .mobile-menu a:hover { color: var(--blue); background: var(--off); }
+    .mobile-menu-cta { margin-top: 28px; background: var(--blue); color: #fff !important; border: none !important; }
+    .mobile-menu-cta:hover { background: var(--blue-lt) !important; color: #fff !important; }
     @media (max-width: 960px) { .nav { padding: 20px 28px; } .nav.scrolled { padding: 13px 28px; } .nav-links { display: none; } .nav-toggle { display: flex; } }
 
     /* ── HERO ── */
@@ -79,6 +89,10 @@
     .hero h1 span { color: var(--blue-lt); display: block; }
     .hero-sub { font-size: 16px; font-weight: 300; color: rgba(255,255,255,0.6); line-height: 1.75; max-width: 500px; margin-bottom: 40px; }
     .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 60px; }
+    .hero-services { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 44px; }
+    .hero-service-pill { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.85); font-size: 12px; font-weight: 500; letter-spacing: 0.06em; padding: 8px 16px; transition: background 0.2s, border-color 0.2s; cursor: default; }
+    .hero-service-pill:hover { background: rgba(37,99,235,0.3); border-color: rgba(59,130,246,0.5); color: #fff; }
+    .hero-service-pill::before { content: ''; width: 6px; height: 6px; background: var(--blue-lt); flex-shrink: 0; }
     .hero-stats { display: flex; gap: 52px; flex-wrap: wrap; padding-top: 36px; border-top: 1px solid rgba(255,255,255,0.12); }
     .hero-stat-num { font-family: 'Barlow Condensed', sans-serif; font-size: 44px; font-weight: 700; color: #fff; line-height: 1; }
     .hero-stat-num span { color: var(--blue-lt); }
@@ -224,6 +238,15 @@
     <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
   </nav>
 
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#servicios" onclick="closeMobileMenu()">Servicios</a>
+    <a href="#trabajos" onclick="closeMobileMenu()">Trabajos</a>
+    <a href="#proceso" onclick="closeMobileMenu()">Proceso</a>
+    <a href="#contacto" onclick="closeMobileMenu()">Contacto</a>
+    <a href="#" class="mobile-menu-cta" onclick="window.open('https://wa.me/5491133086364','_blank'); closeMobileMenu()">Pedir presupuesto</a>
+  </div>
+
   <section class="hero">
     <div class="hero-bg"></div>
     <div class="hero-overlay"></div>
@@ -234,6 +257,14 @@
       <div class="hero-btns">
         <button class="btn btn-blue" onclick="window.open('https://wa.me/5491133086364?text=Hola%2C+quiero+pedir+un+presupuesto','_blank')">Pedir presupuesto gratis</button>
         <button class="btn btn-outline-white" onclick="document.getElementById('servicios').scrollIntoView({behavior:'smooth'})">Ver servicios</button>
+      </div>
+      <div class="hero-services">
+        <div class="hero-service-pill">Construcción</div>
+        <div class="hero-service-pill">Pintura</div>
+        <div class="hero-service-pill">Electricidad</div>
+        <div class="hero-service-pill">Plomería</div>
+        <div class="hero-service-pill">PVC / Durlock</div>
+        <div class="hero-service-pill">Prefabricadas</div>
       </div>
       <div class="hero-stats">
         <div><div class="hero-stat-num">15<span>+</span></div><div class="hero-stat-label">Años de experiencia</div></div>
@@ -423,6 +454,20 @@
   <script>
     const nav = document.getElementById('nav');
     window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 60); }, { passive: true });
+
+    const navToggle = document.getElementById('navToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    navToggle.addEventListener('click', () => {
+      navToggle.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+      document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+    });
+    function closeMobileMenu() {
+      navToggle.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
     const obs = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); obs.unobserve(e.target); } }); }, { threshold: 0.1 });
     document.querySelectorAll('.fi').forEach(el => obs.observe(el));
   </script>
